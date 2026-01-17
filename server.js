@@ -1,12 +1,24 @@
 const express = require("express");
 const connectdb = require("./config");
+
 const app = express();
+
+// middleware FIRST
 app.use(express.json());
-connectdb();
-app.get("/",(req , res)=> {
-    res.send("Api is running");
-});
-app.listen(5000);
+
+// routes
 const route = require("./route");
-app.use("/api", route);
+app.use("/api/auth", route);
+
+// db
+connectdb();
+
+// test route
+app.get("/", (req, res) => {
+  res.send("API is running");
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
 

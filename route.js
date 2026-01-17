@@ -1,14 +1,15 @@
 const express = require("express");
 const router = express.Router();
 
-const { login } = require("./authcontroller");
+const { login, register } = require("./authcontroller");
 const { createRequest } = require("./controller");
 const { auth } = require("./authmiddleware");
 
-// PUBLIC ROUTE
+// auth
+router.post("/register", register);
 router.post("/login", login);
 
-// PROTECTED ROUTE
+// protected
 router.post("/request", auth, createRequest);
 
 module.exports = router;
