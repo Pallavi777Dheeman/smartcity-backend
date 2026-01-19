@@ -9,10 +9,6 @@ app.use(express.json());
 const connectdb = require("./config");
 
 const app = express();
-app.get("/health", (req, res) => {
-  res.status(200).json({ status: "OK" });
-});
-
 
 // middleware FIRST
 app.use(express.json());
