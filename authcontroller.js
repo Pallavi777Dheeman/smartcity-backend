@@ -12,15 +12,15 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "Email and password required" });
     }
 
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
+    const exists = await User.findOne({ email });
+    if (exists) {
       return res.status(409).json({ message: "User already exists" });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-    await User.create({ email, password: hashedPassword });
+    const hashed = await bcrypt.hash(password, 10);
+    await User.create({ email, password: hashed });
 
-    res.status(201).json({ message: "User registered successfully" });
+    res.status(201).json({ message: "Registered successfully" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -35,13 +35,12 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
+    const ok = await bcrypt.compare(password, user.password);
+    if (!ok) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    const token = jwt.sign({ id: user._id }, SECRET, { expiresIn: "1h" });
-
+    const token = jwt.sign({ id: user._id }, SECRET);
     res.json({ token });
   } catch (err) {
     res.status(500).json({ error: err.message });
