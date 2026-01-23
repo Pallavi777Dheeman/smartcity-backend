@@ -2,12 +2,8 @@
 const Request = require("./request");
 
 exports.createRequest = async (req, res) => {
-  console.log("CREATE REQUEST HIT");
   try {
-    // SAFETY CHECK
-    if (!req.user || !req.user.id) {
-      return res.status(401).json({ message: "Unauthorized user" });
-    }
+    console.log("REQ USER:", req.user);
 
     const request = new Request({
       wasteType: req.body.wasteType,
@@ -22,6 +18,7 @@ exports.createRequest = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
+
 
 exports.getRequest = async (req, res) => {
   try {
