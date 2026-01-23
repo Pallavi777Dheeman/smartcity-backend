@@ -2,6 +2,7 @@
 const Request = require("./request");
 
 exports.createRequest = async (req, res) => {
+  console.log("CREATE REQUEST HIT");
   try {
     // SAFETY CHECK
     if (!req.user || !req.user.id) {
