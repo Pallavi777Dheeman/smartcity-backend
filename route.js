@@ -19,7 +19,8 @@ router.post("/register", register);
 router.post("/login", login);
 
 // protected routes
-router.post("/request", auth, createRequest);
+router.post("/request", createRequest);
+
 router.get("/requests", auth, getRequest);
 router.patch("/requests/:id", auth, updateStatus);
 
