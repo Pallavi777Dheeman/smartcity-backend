@@ -3,21 +3,21 @@ const Request = require("./request");
 
 exports.createRequest = async (req, res) => {
   try {
-    console.log("REQ USER:", req.user);
+    console.log("BODY:", req.body);
 
     const request = new Request({
       wasteType: req.body.wasteType,
       location: req.body.location,
-      citizenId: req.user.id,
     });
 
     await request.save();
     res.status(201).json(request);
   } catch (error) {
-    console.error("CREATE REQUEST ERROR:", error.message);
+    console.error("ERROR:", error.message);
     res.status(400).json({ error: error.message });
   }
 };
+
 
 
 exports.getRequest = async (req, res) => {

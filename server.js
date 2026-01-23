@@ -1,34 +1,18 @@
-require("dotenv").config();
-
 const express = require("express");
 const cors = require("cors");
 
-
-
-const connectdb = require("./config");
-
 const app = express();
+
+// ✅ MIDDLEWARES (ORDER IS IMPORTANT)
 app.use(cors());
-
-
-// middleware FIRST
-app.use(express.json());
+app.use(express.json()); // 🔥 THIS WAS THE REAL ISSUE
 
 // routes
-const route = require("./route");
-app.use("/api/auth", route);
+const router = require("./route");
+app.use("/api/auth", router);
 
-// db
-connectdb();
-
-// test route
-app.get("/", (req, res) => {
-  res.send("API is running");
-});
-
-
+// start server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-
-
-
+app.listen(PORT, () => {
+  console.log("Server running on port", PORT);
+});
