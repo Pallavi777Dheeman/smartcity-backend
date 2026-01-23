@@ -1,11 +1,14 @@
 const express = require("express");
 const cors = require("cors");
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const app = express();
 
-// ✅ MIDDLEWARES (ORDER IS IMPORTANT)
+// middlewares
 app.use(cors());
-app.use(express.json()); // 🔥 THIS WAS THE REAL ISSUE
+app.use(express.json());
 
 // routes
 const router = require("./route");

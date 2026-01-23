@@ -1,27 +1,15 @@
 const express = require("express");
 const router = express.Router();
-router.post("/test", (req, res) => {
-  console.log("TEST ROUTE HIT");
-  res.json({ message: "test ok" });
-});
 
-const { login, register } = require("./authcontroller");
-const {
-  createRequest,
-  getRequest,
-  updateStatus,
-} = require("./controller");
+const { register, login } = require("./authcontroller");
+const { createRequest, getRequest } = require("./controller");
 
-const { auth } = require("./authmiddleware");
-
-// auth routes
+// auth
 router.post("/register", register);
 router.post("/login", login);
 
-// protected routes
+// requests (NO AUTH for now – keep simple)
 router.post("/request", createRequest);
-
-router.get("/requests", auth, getRequest);
-router.patch("/requests/:id", auth, updateStatus);
+router.get("/requests", getRequest);
 
 module.exports = router;
